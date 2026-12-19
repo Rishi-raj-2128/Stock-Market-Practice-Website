@@ -1,5 +1,4 @@
 import express from 'express'
-import cors from 'cors'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import fs from 'fs'
@@ -17,17 +16,14 @@ const useStatic =
 const PORT = Number(process.env.PORT) || 5173
 
 const app = express()
-app.use(
-  cors({
-    origin: true,
-    credentials: true,
-  }),
-)
 app.use(express.json())
 app.use(cookieParser())
 
 const AUTH_COOKIE = 'stock_insight_token'
-const JWT_SECRET = process.env.JWT_SECRET || 'dev_secret_change_me'
+const JWT_SECRET = process.env.JWT_SECRET
+if (!JWT_SECRET || JWT_SECRET.length < 32) {
+  throw new Error('JWT_SECRET must be set to a random value of at least 32 characters.')
+}
 const USERS_DIR = path.join(__dirname, 'data')
 const USERS_FILE = path.join(USERS_DIR, 'users.json')
 
