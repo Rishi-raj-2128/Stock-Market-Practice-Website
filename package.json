@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node server.js --dev",
     "build": "vite build",
-    "start": "cross-env NODE_ENV=production node server.js"
+    "start": "node server.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
