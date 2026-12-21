@@ -3,6 +3,8 @@ dist/
 .env
 .env.*
 !.env.example
+backend/target/
 data/users.json
+data/users.json.tmp
 *.log
 .DS_Store
